@@ -1,0 +1,23 @@
+---
+tipo: requisitos-funcionales
+tags: [requisitos, funcionales]
+estado: extraido
+---
+
+# Requisitos funcionales
+
+{{range $rf := .RequisitosFuncionales}}
+## {{$rf.ID}}
+
+{{$rf.Descripcion}}
+
+{{if $rf.ActoresRelacionados}}
+**Actores:** {{wikilinks "20 - Actores y roles" $rf.ActoresRelacionados}}
+
+{{end}}
+{{end}}
+
+## Ver también
+- [[20 - Actores y roles]]
+- [[31 - Requisitos no funcionales]]
+- [[00 - Índice (MOC)]]

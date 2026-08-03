@@ -1,0 +1,20 @@
+---
+tipo: actores
+tags: [actores, roles]
+estado: extraido
+---
+
+# Actores y roles
+
+{{range $actor := .Actores}}
+## {{$actor.Nombre}}
+
+**ID:** {{$actor.ID}}
+
+{{$actor.Descripcion}}
+
+{{end}}
+
+## Ver también
+- [[30 - Requisitos funcionales]]
+- [[00 - Índice (MOC)]]

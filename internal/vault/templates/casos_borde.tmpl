@@ -1,0 +1,16 @@
+---
+id: {{.HUID}}-casos-borde
+tipo: casos-borde
+tags: [casos-borde, qa]
+estado: generado
+---
+
+# Casos borde — {{.HUID}}
+
+| ID | Categoría | Descripción | Esperado | Riesgo | Tipo de prueba |
+|---|---|---|---|---|---|
+{{range .Cases}}| {{.ID}} | {{.Category}} | {{.Description}} | {{.Expected}} | {{.Risk}} | {{.TestType}} |
+{{end}}
+
+## Relacionado
+- Historia: [[{{.HUNoteLink}}]]

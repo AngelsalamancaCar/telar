@@ -1,0 +1,29 @@
+# Pipeline artifacts (contains API responses and copies of input documents)
+_preprocesamiento/
+
+# Generated vaults (output lives in the user's Obsidian vault, not the repo)
+Plataforma-*/
+
+# Environment
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+CLAUDE.md
+.claude/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Go
+/telar
+*.db
+*.db-journal
+dist/
+build/

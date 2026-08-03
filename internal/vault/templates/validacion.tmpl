@@ -1,0 +1,37 @@
+---
+id: {{.HUID}}-validacion
+tipo: validacion
+tags: [validacion, qa]
+estado: {{.Readiness}}
+---
+
+# Validación — {{.HUID}}
+
+**Puntaje total:** {{.TotalScore}}/16
+**Disposición:** {{.Readiness}}
+
+## Dimensiones
+{{range .Dimensions}}
+- **{{.Name}}** ({{.Score}}/2): {{.Comment}}
+{{end}}
+
+## Issues bloqueantes
+{{range .BlockingIssues}}
+- {{.}}
+{{else}}
+- (ninguno)
+{{end}}
+
+## Adiciones recomendadas
+{{range .RecommendedAdditions}}
+- {{.}}
+{{else}}
+- (ninguna)
+{{end}}
+{{if .RewrittenGoal}}
+## Meta reescrita
+{{.RewrittenGoal}}
+{{end}}
+
+## Relacionado
+- Historia: [[{{.HUNoteLink}}]]

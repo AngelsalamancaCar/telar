@@ -1,0 +1,138 @@
+// UI chrome strings (fableplan Phase F3 language pass). The product's
+// working language is Spanish; technical identifiers (mode ids, stage ids,
+// file paths, HU-XXX) stay as-is. Keeping every chrome string here makes a
+// future locale switch mechanical — add a second object and a picker.
+export const STR = {
+  nav: {
+    ingest: "Ingesta",
+    pipeline: "Pipeline",
+    library: "Biblioteca",
+  },
+
+  ingest: {
+    title: "Ingesta",
+    subtitle: "Convertí documentos de diseño de plataforma en una carpeta nueva dentro de tu vault de Obsidian.",
+    inputFolder: "Carpeta de documentos",
+    vaultFolder: "Vault de Obsidian",
+    outputLanguage: "Idioma de salida",
+    forceRerun: "Forzar re-ejecución de todas las etapas",
+    run: "Ejecutar pipeline",
+    continue: "Continuar pipeline",
+    starting: "Iniciando…",
+    running: "Ejecutando…",
+    waitingExtract: "Esperando extracción",
+    vaultCreated: "Vault creado",
+    vaultCreatedAt: "Carpeta creada en",
+    done: "Listo",
+    preview: "Vista previa de documentos",
+    previewAnalyzing: "Analizando carpeta…",
+    previewEmpty: "No hay documentos en esta carpeta.",
+    recent: "Recientes",
+    fileCol: "Archivo",
+    routeCol: "Ruta",
+  },
+
+  stages: {
+    tracker: "Etapas del pipeline",
+    ingest: "Ingesta",
+    diagnose: "Diagnóstico",
+    parse_local: "Parseo local",
+    build_payload: "Armar payload",
+    extract: "Extracción",
+    generate_vault: "Generar vault",
+  },
+
+  pipeline: {
+    title: "Pipeline",
+    subtitle: "Historias de usuario extraídas — validar, traducir a spec técnico, documentar, casos borde.",
+    board: "Tablero",
+    list: "Lista",
+    refresh: "Actualizar",
+    searchPlaceholder: "Buscar por HU, persona o meta…  ( / )",
+    allPlatforms: "Todas las plataformas",
+    empty: "Sin historias todavía. Escaneá el vault o corré el pipeline de Ingesta.",
+    emptyFiltered: "Ninguna historia coincide con el filtro.",
+    columnEmpty: "Nada acá",
+    stats: {
+      stories: "Historias",
+      avgCompleteness: "Completitud promedio",
+      validated: "Validadas",
+      documented: "Documentadas",
+    },
+    cols: { hu: "HU", persona: "Persona", platform: "Plataforma", status: "Estado", completeness: "Completitud", modes: "Modos" },
+  },
+
+  vault: {
+    label: "Vault",
+    scan: "Escanear",
+    change: "Cambiar",
+    pickIntro: "Elegí la carpeta de tu vault de Obsidian. Cada vault tiene su propia base de datos — telar va a escanear sus carpetas \"Plataforma-*\" y cargar las historias que encuentre.",
+    pick: "Elegir carpeta",
+    picking: "Abriendo…",
+    scanResult: (created, updated) => `Escaneo listo: ${created} nuevas · ${updated} actualizadas`,
+  },
+
+  story: {
+    back: "Pipeline",
+    criteria: "Criterios de aceptación",
+    vaultNote: "Nota en el vault",
+    storyCard: "Historia",
+    technical: "Aspectos técnicos",
+    dependsOn: "Depende de",
+    openDep: (id) => `Abrir ${id}`,
+    generate: "Generar paquete",
+    generating: "Generando…",
+    regenerate: "Regenerar (force)",
+    regenerating: "Regenerando…",
+    waitingResult: "Esperando resultado",
+    result: "Resultado",
+    savedToVault: "Guardado en el vault",
+    viewFormatted: "Formateado",
+    viewRaw: "Ver original",
+    viewPanel: "Panel",
+    viewJSON: "JSON crudo",
+    readiness: {
+      ready: { label: "Lista", variant: "ok" },
+      needs_refinement: { label: "Necesita refinamiento", variant: "warn" },
+      blocked: { label: "Bloqueada", variant: "bad" },
+    },
+    totalScore: "Puntaje total",
+    dimensions: "Dimensiones",
+    blockingIssues: "Problemas bloqueantes",
+    recommendedAdditions: "Adiciones recomendadas",
+    rewrittenGoal: "Meta reescrita sugerida",
+    edgeCols: { id: "ID", category: "Categoría", description: "Descripción", expected: "Esperado", risk: "Riesgo", testType: "Tipo de prueba" },
+  },
+
+  library: {
+    title: "Biblioteca",
+    subtitle: "Todos los prompts que usa telar — personalizables por vault, sin recompilar.",
+    noVault: "Elegí un vault desde Ingesta o Pipeline para ver y editar sus prompts.",
+    tabs: { prompts: "Prompts", handoffs: "Historial de hand-offs" },
+    noHandoffs: "Todavía no hay hand-offs completados.",
+  },
+
+  handoff: {
+    detected: "Resultado detectado",
+    resumeDefault: "Ya guardé el archivo",
+  },
+
+  toasts: {
+    copied: "Prompt copiado",
+    resultDetected: "Resultado detectado — continuando",
+    overrideSaved: "Prompt personalizado guardado",
+    overrideReverted: "Prompt revertido al builtin",
+    scanDone: (created, updated) => `Escaneo listo: ${created} nuevas · ${updated} actualizadas`,
+    vaultSwitched: "Vault activo cambiado",
+    runStarted: "Pipeline iniciado",
+  },
+
+  common: {
+    copy: "Copiar",
+    copied: "Copiado",
+    loading: "Cargando…",
+    cancel: "Cancelar",
+    save: "Guardar",
+    saving: "Guardando…",
+  },
+};

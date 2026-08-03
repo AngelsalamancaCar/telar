@@ -1,0 +1,60 @@
+---
+id: {{.ID}}
+tipo: historia-usuario
+tags: [historia-usuario]
+estado: extraido
+{{- if .ActorID}}
+actor: {{.ActorID}}
+{{- end}}
+rol: {{yamlEscape .Rol}}
+necesidad: {{yamlEscape .Necesidad}}
+beneficio: {{yamlEscape .Beneficio}}
+{{- if .Prioridad}}
+prioridad: {{.Prioridad}}
+{{- end}}
+{{- if .Estimacion}}
+estimacion: {{.Estimacion}}
+{{- end}}
+{{- if .Dependencias}}
+dependencias: [{{join .Dependencias ", "}}]
+{{- end}}
+---
+
+# {{.ID}} — Como {{.Rol}} quiero {{.Necesidad}} para {{.Beneficio}}
+
+**Criterios de aceptación**
+{{range $criterio := .CriteriosAceptacion}}
+{{- if or $criterio.Dado $criterio.Cuando}}
+- **Dado** {{$criterio.Dado}} **Cuando** {{$criterio.Cuando}} **Entonces** {{$criterio.Entonces}}
+{{- else}}
+- {{$criterio.Entonces}}
+{{- end}}
+{{- else}}
+- (sin criterios definidos)
+{{- end}}
+{{if not .Tecnica.Empty}}
+## Aspectos técnicos
+{{if .Tecnica.NotasTecnicas}}
+**Notas:** {{.Tecnica.NotasTecnicas}}
+{{end}}
+{{- if .Tecnica.ComponentesAfectados}}
+**Componentes afectados:** {{join .Tecnica.ComponentesAfectados ", "}}
+{{end}}
+{{- if .Tecnica.EntidadesDatos}}
+**Entidades de datos:** {{join .Tecnica.EntidadesDatos ", "}}
+{{end}}
+{{- if .Tecnica.DependenciasTecnicas}}
+**Dependencias técnicas:** {{join .Tecnica.DependenciasTecnicas ", "}}
+{{end}}
+{{- end}}
+## Relacionado
+- Objetivo: [[10 - Objetivo]]
+- Alcance: [[11 - Alcance]]
+{{- if .RequisitosRelacionados}}
+- Requisitos:{{range .RequisitosRelacionados}} [[30 - Requisitos funcionales#{{.}}]]{{end}}
+{{- end}}
+{{- if .DepLinks}}
+- Depende de:{{range .DepLinks}} [[21 - Historias de usuario/{{.}}]]{{end}}
+{{- end}}
+- Actores: [[20 - Actores y roles]]
+- Índice: [[00 - Índice (MOC)]]

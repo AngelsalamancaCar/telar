@@ -1,0 +1,19 @@
+---
+tipo: riesgos-supuestos
+tags: [riesgos, supuestos]
+estado: extraido
+---
+
+# Riesgos y supuestos
+
+{{range $item := .RiesgosSupuestos}}
+## {{$item.Tipo}}
+
+{{$item.Descripcion}}
+
+{{end}}
+
+## Ver también
+- [[10 - Objetivo]]
+- [[11 - Alcance]]
+- [[00 - Índice (MOC)]]

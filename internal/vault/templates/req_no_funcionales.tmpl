@@ -1,0 +1,19 @@
+---
+tipo: requisitos-no-funcionales
+tags: [requisitos, no-funcionales]
+estado: extraido
+---
+
+# Requisitos no funcionales
+
+{{range $rnf := .RequisitosNoFuncionales}}
+## {{$rnf.ID}} — {{$rnf.Categoria}}
+
+{{$rnf.Descripcion}}
+
+{{end}}
+
+## Ver también
+- [[30 - Requisitos funcionales]]
+- [[40 - Restricciones técnicas]]
+- [[00 - Índice (MOC)]]

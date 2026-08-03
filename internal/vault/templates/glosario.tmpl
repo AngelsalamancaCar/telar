@@ -1,0 +1,17 @@
+---
+tipo: glosario
+tags: [glosario]
+estado: extraido
+---
+
+# Glosario
+
+{{range $entrada := .Glosario}}
+## {{$entrada.Termino}}
+
+{{$entrada.Definicion}}
+
+{{end}}
+
+## Ver también
+- [[00 - Índice (MOC)]]

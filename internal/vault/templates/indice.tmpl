@@ -1,0 +1,32 @@
+---
+tipo: moc
+tags: [moc, plataforma]
+estado: extraido
+---
+
+# {{.Titulo}}
+
+Mapa de contenido generado automáticamente a partir de los documentos de diseño.
+
+## Visión general
+- [[10 - Objetivo]]
+- [[11 - Alcance]]
+- [[12 - Límites y exclusiones]]
+
+## Actores y roles
+- [[20 - Actores y roles]]
+
+## Historias de usuario
+- [[21 - Historias de usuario/]]
+{{range $hu := .HistoriasUsuario}}
+  - [[21 - Historias de usuario/{{$hu.ID}} - {{truncate $hu.Rol 40 "..."}}]]
+{{end}}
+
+## Requisitos
+- [[30 - Requisitos funcionales]]
+- [[31 - Requisitos no funcionales]]
+
+## Aspectos técnicos y de negocio
+- [[40 - Restricciones técnicas]]
+- [[50 - Glosario]]
+- [[60 - Riesgos y supuestos]]
